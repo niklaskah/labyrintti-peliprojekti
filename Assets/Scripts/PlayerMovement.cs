@@ -20,5 +20,12 @@ public class PlayerMovement : MonoBehaviour
     public void OnMove(InputValue inputValue)
     {
         moveInput = inputValue.Get<Vector2>();
+        Turn();
+    }
+
+    public void Turn()
+    {
+        Vector3 turnDirection = new Vector3(moveInput.x, 0, moveInput.y);
+        transform.rotation = Quaternion.LookRotation(turnDirection);
     }
 }
