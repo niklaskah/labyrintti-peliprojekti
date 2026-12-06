@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Key : MonoBehaviour
 {
+    [SerializeField] private KeyBlock keyBlock;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -13,7 +14,7 @@ public class Key : MonoBehaviour
         {
             if (other.TryGetComponent<PlayerMovement>(out PlayerMovement player))
             {
-
+                keyBlock.Open();
                 Destroy(gameObject);
             }
         }
