@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class Goal : MonoBehaviour
 {
+    public GameUI gameUI;
+    public PlayerMovement playerMovement;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -14,6 +16,8 @@ public class Goal : MonoBehaviour
             if (other.TryGetComponent<PlayerMovement>(out PlayerMovement player))
             {
                 Debug.Log("Viktorii");
+                gameUI.ShowGameOverWindow(true);
+                playerMovement.playerInput.DeactivateInput();
             }
         }
     }
