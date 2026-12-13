@@ -15,9 +15,9 @@ public class Goal : MonoBehaviour
         {
             if (other.TryGetComponent<PlayerMovement>(out PlayerMovement player))
             {
-                Debug.Log("Viktorii");
                 gameUI.ShowGameOverWindow(true);
                 playerMovement.playerInput.DeactivateInput();
+                AudioManager.Instance.PlayGameOverMusic();
             }
         }
     }

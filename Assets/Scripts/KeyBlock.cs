@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class KeyBlock : MonoBehaviour
@@ -9,6 +10,12 @@ public class KeyBlock : MonoBehaviour
         
     }
     public void Open() {
+        StartCoroutine(OpenDoor());
+    }
+    public IEnumerator OpenDoor()
+    {
+        yield return new WaitForSeconds(0.3f);
+        AudioManager.Instance.PlayDoorOpenSfx();
         Destroy(gameObject);
     }
     // Update is called once per frame

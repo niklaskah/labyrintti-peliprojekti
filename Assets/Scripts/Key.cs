@@ -14,6 +14,7 @@ public class Key : MonoBehaviour
         {
             if (other.TryGetComponent<PlayerMovement>(out PlayerMovement player))
             {
+                AudioManager.Instance.PlayPickUpSfx();
                 keyBlock.Open();
                 Destroy(gameObject);
             }
